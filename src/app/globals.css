@@ -1,0 +1,434 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+
+:root {
+  /* Font Family */
+  --font-nunito: 'Nunito', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* Theme Transitions */
+  --theme-transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+
+  /* --- LIGHT THEME (Warm Duolingo Inspired) --- */
+  --bg-primary: #faf9f6;
+  --bg-sidebar: #ffffff;
+  --bg-card: #ffffff;
+  --text-primary: #1e1b4b;
+  --text-secondary: #4b5563;
+  --text-muted: #8888a5;
+  
+  --border-color: #d1d0e5; /* Darker border for higher contrast */
+  --border-width: 2px;
+  --border-style: solid;
+  
+  /* Brand Colors & 3D Shadow Colors */
+  --color-primary: #8b5cf6;
+  --color-primary-shadow: #7c3aed;
+  --color-primary-light: #ede9fe;
+  
+  --color-secondary: #f97316;
+  --color-secondary-shadow: #ea580c;
+  
+  --color-accent: #fbbf24;
+  --color-accent-shadow: #f59e0b;
+  
+  --color-info: #38bdf8;
+  --color-info-shadow: #0ea5e9;
+
+  --color-pink: #ec4899;
+  --color-pink-shadow: #db2777;
+
+  --color-green: #22c55e;
+  --color-green-shadow: #16a34a;
+
+  /* Duolingo style 3D shadow system */
+  --shadow-color: #b8b7cf; /* Darker shadow color for higher contrast */
+  --shadow-duo: 0 4px 0 0 var(--shadow-color);
+  --shadow-primary: 0 4px 0 0 var(--color-primary-shadow);
+  --shadow-secondary: 0 4px 0 0 var(--color-secondary-shadow);
+  --shadow-accent: 0 4px 0 0 var(--color-accent-shadow);
+  --shadow-info: 0 4px 0 0 var(--color-info-shadow);
+  --shadow-pink: 0 4px 0 0 var(--color-pink-shadow);
+}
+
+[data-theme="dark"] {
+  /* --- DARK THEME --- */
+  --bg-primary: #12121e;
+  --bg-sidebar: #1a1a2e;
+  --bg-card: #1e1e38;
+  --text-primary: #f3f4f6;
+  --text-secondary: #9ca3af;
+  --text-muted: #6b7280;
+  
+  --border-color: #2e2e4f;
+  
+  /* Brand Colors & 3D Shadow Colors (Adjusted for Dark Mode) */
+  --color-primary: #a78bfa;
+  --color-primary-shadow: #8b5cf6;
+  --color-primary-light: #2d2050;
+  
+  --color-secondary: #fb923c;
+  --color-secondary-shadow: #f97316;
+  
+  --color-accent: #fbbf24;
+  --color-accent-shadow: #d97706;
+  
+  --color-info: #38bdf8;
+  --color-info-shadow: #0284c7;
+
+  --color-pink: #f472b6;
+  --color-pink-shadow: #ec4899;
+
+  --color-green: #4ade80;
+  --color-green-shadow: #22c55e;
+
+  /* Duolingo style 3D shadow system (Dark) */
+  --shadow-color: #2e2e4f;
+  --shadow-duo: 0 4px 0 0 var(--shadow-color);
+  --shadow-primary: 0 4px 0 0 var(--color-primary-shadow);
+  --shadow-secondary: 0 4px 0 0 var(--color-secondary-shadow);
+  --shadow-accent: 0 4px 0 0 var(--color-accent-shadow);
+  --shadow-info: 0 4px 0 0 var(--color-info-shadow);
+  --shadow-pink: 0 4px 0 0 var(--color-pink-shadow);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-nunito);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  transition: var(--theme-transition);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar in Duolingo Theme */
+::-webkit-scrollbar {
+  width: 12px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background-color: var(--border-color);
+  border-radius: 999px;
+  border: 3px solid var(--bg-primary);
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--text-muted);
+}
+
+/* Duolingo Button Components */
+.duo-btn, a.duo-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 24px;
+  font-family: var(--font-nunito);
+  font-weight: 800;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border: var(--border-width) var(--border-style) var(--border-color);
+  border-radius: 16px;
+  background-color: var(--bg-card);
+  color: var(--text-primary) !important;
+  box-shadow: var(--shadow-duo);
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.2s ease;
+  position: relative;
+  outline: none;
+  user-select: none;
+  text-decoration: none !important;
+}
+
+.duo-btn:hover, a.duo-btn:hover {
+  filter: brightness(1.05);
+}
+
+.duo-btn:active, a.duo-btn:active {
+  transform: translateY(4px);
+  box-shadow: none;
+}
+
+/* Color Modifiers for Buttons */
+.duo-btn-primary, a.duo-btn-primary {
+  background-color: var(--color-primary) !important;
+  border-color: var(--color-primary-shadow) !important;
+  color: #ffffff !important;
+  box-shadow: var(--shadow-primary) !important;
+}
+.duo-btn-primary:active, a.duo-btn-primary:active {
+  transform: translateY(4px);
+  box-shadow: none !important;
+}
+
+.duo-btn-secondary, a.duo-btn-secondary {
+  background-color: var(--color-secondary) !important;
+  border-color: var(--color-secondary-shadow) !important;
+  color: #ffffff !important;
+  box-shadow: var(--shadow-secondary) !important;
+}
+
+.duo-btn-accent, a.duo-btn-accent {
+  background-color: var(--color-accent) !important;
+  border-color: var(--color-accent-shadow) !important;
+  color: #ffffff !important;
+  box-shadow: var(--shadow-accent) !important;
+}
+
+/* Card layout wrapper */
+.duo-card {
+  background-color: var(--bg-card);
+  border: var(--border-width) var(--border-style) var(--border-color);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: var(--shadow-duo);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, var(--theme-transition);
+  position: relative;
+}
+
+.duo-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 0 var(--shadow-color);
+}
+
+/* Dynamic container */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 24px;
+}
+
+/* Markdown styling overrides */
+.prose {
+  line-height: 1.7;
+}
+
+.prose h1, .prose h2, .prose h3 {
+  font-weight: 800;
+  margin-top: 1.5em;
+  margin-bottom: 0.5em;
+  color: var(--text-primary);
+}
+
+.prose p {
+  margin-bottom: 1.25em;
+  color: var(--text-secondary);
+}
+
+.prose code {
+  background-color: var(--bg-primary);
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-family: monospace;
+  font-size: 0.9em;
+  border: 1px solid var(--border-color);
+}
+
+.prose pre {
+  background-color: var(--bg-sidebar);
+  border: var(--border-width) var(--border-style) var(--border-color);
+  border-radius: 12px;
+  padding: 16px;
+  overflow-x: auto;
+  margin-bottom: 1.5em;
+}
+
+.prose pre code {
+  background-color: transparent;
+  padding: 0;
+  border: none;
+  color: var(--text-primary);
+}
+
+.prose img {
+  max-width: 100%;
+  border-radius: 16px;
+  border: var(--border-width) var(--border-style) var(--border-color);
+  margin: 1.5em 0;
+}
+
+/* App Layout Grid */
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.main-content {
+  flex-grow: 1;
+  margin-left: 280px;
+  min-height: 100vh;
+  transition: margin 0.3s ease;
+  position: relative;
+}
+
+@media (max-width: 768px) {
+  .app-layout {
+    flex-direction: column;
+  }
+  
+  .main-content {
+    margin-left: 0;
+    padding-top: 70px; /* Space for mobile header */
+  }
+}
+
+/* ============================
+   Layout Toggle Group (Grid / Timeline switch)
+   ============================ */
+.layout-toggle {
+  display: inline-flex;
+  border: var(--border-width) var(--border-style) var(--border-color);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: var(--shadow-duo);
+  background-color: var(--bg-card);
+}
+
+.layout-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 16px;
+  font-family: var(--font-nunito);
+  font-weight: 800;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+  position: relative;
+  outline: none;
+  user-select: none;
+}
+
+.layout-toggle-btn:not(:last-child) {
+  border-right: var(--border-width) var(--border-style) var(--border-color);
+}
+
+.layout-toggle-btn.active {
+  background-color: var(--color-primary);
+  color: #ffffff;
+}
+
+.layout-toggle-btn:hover:not(.active) {
+  background-color: var(--color-primary-light);
+  color: var(--color-primary);
+}
+
+/* ============================
+   Vertical Timeline (Shared)
+   ============================ */
+.timeline {
+  position: relative;
+  padding-left: 48px;
+}
+
+/* The main vertical line */
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 15px;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: linear-gradient(180deg, var(--color-primary), var(--color-secondary), var(--color-pink), var(--color-accent));
+  border-radius: 999px;
+  opacity: 0.35;
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 32px;
+}
+
+.timeline-item:last-child {
+  margin-bottom: 0;
+}
+
+/* 3D Dot on the timeline axis */
+.timeline-dot {
+  position: absolute;
+  left: -48px;
+  top: 24px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid var(--bg-card);
+  z-index: 2;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.timeline-dot:hover {
+  transform: scale(1.15);
+}
+
+/* Dot color variants */
+.timeline-dot-primary {
+  background-color: var(--color-primary);
+  box-shadow: 0 3px 0 0 var(--color-primary-shadow);
+}
+.timeline-dot-secondary {
+  background-color: var(--color-secondary);
+  box-shadow: 0 3px 0 0 var(--color-secondary-shadow);
+}
+.timeline-dot-pink {
+  background-color: var(--color-pink);
+  box-shadow: 0 3px 0 0 var(--color-pink-shadow);
+}
+.timeline-dot-accent {
+  background-color: var(--color-accent);
+  box-shadow: 0 3px 0 0 var(--color-accent-shadow);
+}
+.timeline-dot-info {
+  background-color: var(--color-info);
+  box-shadow: 0 3px 0 0 var(--color-info-shadow);
+}
+.timeline-dot-green {
+  background-color: var(--color-green);
+  box-shadow: 0 3px 0 0 var(--color-green-shadow);
+}
+
+.timeline-dot-icon {
+  color: #ffffff;
+  width: 16px;
+  height: 16px;
+}
+
+/* Timeline date label */
+.timeline-date {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+  letter-spacing: 0.5px;
+}
+
+@media (max-width: 480px) {
+  .timeline {
+    padding-left: 40px;
+  }
+  .timeline::before {
+    left: 11px;
+  }
+  .timeline-dot {
+    left: -40px;
+    width: 28px;
+    height: 28px;
+  }
+  .timeline-dot-icon {
+    width: 13px;
+    height: 13px;
+  }
+}

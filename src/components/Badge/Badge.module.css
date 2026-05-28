@@ -1,0 +1,73 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border: 2px solid var(--border-color);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  user-select: none;
+  transition: var(--theme-transition);
+}
+
+.primary {
+  border-color: var(--color-primary-shadow);
+  background-color: var(--color-primary-light);
+  color: var(--color-primary);
+}
+
+.secondary {
+  border-color: var(--color-secondary-shadow);
+  background-color: #fff7ed;
+  color: var(--color-secondary);
+}
+
+[data-theme="dark"] .secondary {
+  background-color: #2c1a0f;
+}
+
+.accent {
+  border-color: var(--color-accent-shadow);
+  background-color: #fffbeb;
+  color: #d97706;
+}
+
+[data-theme="dark"] .accent {
+  background-color: #2c210f;
+  color: var(--color-accent);
+}
+
+.info {
+  border-color: var(--color-info-shadow);
+  background-color: #f0f9ff;
+  color: #0284c7;
+}
+
+[data-theme="dark"] .info {
+  background-color: #0f2537;
+  color: var(--color-info);
+}
+
+.pink {
+  border-color: var(--color-pink-shadow);
+  background-color: #fdf2f8;
+  color: var(--color-pink);
+}
+
+[data-theme="dark"] .pink {
+  background-color: #2d1020;
+}
+
+.green {
+  border-color: var(--color-green-shadow);
+  background-color: #f0fdf4;
+  color: var(--color-green);
+}
+
+[data-theme="dark"] .green {
+  background-color: #0f2d15;
+}
